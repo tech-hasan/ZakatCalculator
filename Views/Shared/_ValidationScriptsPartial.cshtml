@@ -1,0 +1,13 @@
+﻿@*
+    These scripts power CLIENT-SIDE validation. ASP.NET Core's tag helpers add
+    special "data-val-*" attributes to inputs based on our Data Annotations;
+    jQuery Validation + the unobtrusive adapter read those attributes and show
+    error messages instantly, before the form is even submitted.
+    (The server still re-validates everything — never trust the browser alone.)
+*@
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.5/jquery.validate.min.js"
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validation-unobtrusive/4.0.0/jquery.validate.unobtrusive.min.js"
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>

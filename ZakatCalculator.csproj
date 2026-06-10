@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <!--
+    This is an ASP.NET Core *web* project (Sdk="Microsoft.NET.Sdk.Web").
+    The SDK already brings in the ASP.NET Core framework, so we do NOT
+    need any extra NuGet packages for this calculator.
+  -->
+  <PropertyGroup>
+    <!-- Target the current Long Term Support release of .NET. -->
+    <TargetFramework>net10.0</TargetFramework>
+
+    <!-- Nullable reference types help catch null bugs at compile time. -->
+    <Nullable>enable</Nullable>
+
+    <!-- Lets us skip repetitive "using" lines (e.g. System, System.Linq). -->
+    <ImplicitUsings>enable</ImplicitUsings>
+
+    <!-- The root namespace used by all generated/our files. -->
+    <RootNamespace>ZakatCalculator</RootNamespace>
+  </PropertyGroup>
+
+</Project>

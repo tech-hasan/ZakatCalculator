@@ -1,0 +1,124 @@
+@model ZakatResultViewModel
+@{
+    ViewData["Title"] = "Your result";
+    var standardName = Model.SelectedNisabStandard == NisabStandard.Gold ? "Gold" : "Silver";
+}
+
+<section class="container section">
+
+    @* ---------- The headline outcome banner ---------- *@
+    <div class="result-banner @(Model.IsZakatObligatory ? "result-banner--due" : "result-banner--clear")">
+        <p class="result-banner__eyebrow">
+            @(Model.IsZakatObligatory ? "Zakat is obligatory" : "Below Nisab")
+        </p>
+
+        @if (Model.IsZakatObligatory)
+        {
+            <h1 class="result-banner__amount" data-count-to="@Model.ZakatAmount.ToString(System.Globalization.CultureInfo.InvariantCulture)">
+                @CurrencyFormatter.FormatBdt(Model.ZakatAmount)
+            </h1>
+            <p class="result-banner__sub">
+                payable as Zakat — that's 2.5% of your net wealth.
+            </p>
+        }
+        else
+        {
+            <h1 class="result-banner__amount result-banner__amount--text">
+                @CurrencyFormatter.FormatBdt(0)
+            </h1>
+            <p class="result-banner__sub">@Model.Message</p>
+        }
+    </div>
+
+    @* ---------- The five summary figures ---------- *@
+    <div class="summary-grid">
+        <div class="summary-card reveal">
+            <span class="summary-card__label">Total assets</span>
+            <span class="summary-card__value" data-count-to="@Model.TotalAssets.ToString(System.Globalization.CultureInfo.InvariantCulture)">
+                @CurrencyFormatter.FormatBdt(Model.TotalAssets)
+            </span>
+        </div>
+        <div class="summary-card summary-card--minus reveal">
+            <span class="summary-card__label">Total liabilities</span>
+            <span class="summary-card__value" data-count-to="@Model.TotalLiabilities.ToString(System.Globalization.CultureInfo.InvariantCulture)">
+                @CurrencyFormatter.FormatBdt(Model.TotalLiabilities)
+            </span>
+        </div>
+        <div class="summary-card summary-card--accent reveal">
+            <span class="summary-card__label">Net wealth</span>
+            <span class="summary-card__value" data-count-to="@Model.NetWealth.ToString(System.Globalization.CultureInfo.InvariantCulture)">
+                @CurrencyFormatter.FormatBdt(Model.NetWealth)
+            </span>
+        </div>
+        <div class="summary-card reveal">
+            <span class="summary-card__label">Nisab value (@standardName)</span>
+            <span class="summary-card__value" data-count-to="@Model.NisabValue.ToString(System.Globalization.CultureInfo.InvariantCulture)">
+                @CurrencyFormatter.FormatBdt(Model.NisabValue)
+            </span>
+            <span class="summary-card__foot">@Model.NisabThresholdGrams.ToString("0.##") g · @Model.NisabThresholdTola.ToString("0.##") tola</span>
+        </div>
+        <div class="summary-card @(Model.IsZakatObligatory ? "summary-card--zakat" : "") reveal">
+            <span class="summary-card__label">Zakat due (2.5%)</span>
+            <span class="summary-card__value" data-count-to="@Model.ZakatAmount.ToString(System.Globalization.CultureInfo.InvariantCulture)">
+                @CurrencyFormatter.FormatBdt(Model.ZakatAmount)
+            </span>
+        </div>
+    </div>
+
+    @* ---------- How the total assets were built up ---------- *@
+    <div class="card-panel reveal">
+        <div class="card-panel__head">
+            <h2 class="card-panel__title">How your assets add up</h2>
+        </div>
+        <dl class="breakdown">
+            <div class="breakdown__row">
+                <dt>Cash</dt>
+                <dd>@CurrencyFormatter.FormatBdt(Model.CashTotal)</dd>
+            </div>
+            <div class="breakdown__row">
+                <dt>Gold</dt>
+                <dd>@CurrencyFormatter.FormatBdt(Model.GoldValue)</dd>
+            </div>
+            <div class="breakdown__row">
+                <dt>Silver</dt>
+                <dd>@CurrencyFormatter.FormatBdt(Model.SilverValue)</dd>
+            </div>
+            <div class="breakdown__row">
+                <dt>Investments</dt>
+                <dd>@CurrencyFormatter.FormatBdt(Model.InvestmentsTotal)</dd>
+            </div>
+            <div class="breakdown__row">
+                <dt>Business assets</dt>
+                <dd>@CurrencyFormatter.FormatBdt(Model.BusinessTotal)</dd>
+            </div>
+            <div class="breakdown__row breakdown__row--total">
+                <dt>Total assets</dt>
+                <dd>@CurrencyFormatter.FormatBdt(Model.TotalAssets)</dd>
+            </div>
+            <div class="breakdown__row breakdown__row--minus">
+                <dt>Less: liabilities</dt>
+                <dd>− @CurrencyFormatter.FormatBdt(Model.TotalLiabilities)</dd>
+            </div>
+            <div class="breakdown__row breakdown__row--net">
+                <dt>Net wealth</dt>
+                <dd>@CurrencyFormatter.FormatBdt(Model.NetWealth)</dd>
+            </div>
+        </dl>
+    </div>
+
+    <div class="result-note">
+        <strong>Remember:</strong> Zakat is due on wealth held for one full lunar year (hawl).
+        This figure is an estimate for guidance — please confirm with a qualified scholar.
+    </div>
+
+    <div class="form-actions">
+        <a class="btn-primary" asp-controller="Zakat" asp-action="Index">Calculate again</a>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        // Tell site.js to animate the figures on this page once it loads.
+        window.ZAKAT_ANIMATE_COUNTERS = true;
+    </script>
+}

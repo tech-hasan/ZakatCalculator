@@ -1,0 +1,327 @@
+@model ZakatCalculatorModel
+@{
+    ViewData["Title"] = "Calculate";
+}
+
+@* ----------------------------------------------------------------------- *@
+@* HERO SECTION                                                            *@
+@* ----------------------------------------------------------------------- *@
+<section class="hero">
+    <div class="hero__pattern" aria-hidden="true"></div>
+    <div class="container hero__inner">
+        <p class="hero__eyebrow">Zakāt · 2.5% · Annual</p>
+        <h1 class="hero__title">Work out your yearly Zakat with confidence</h1>
+        <p class="hero__lead">
+            Zakat means <em>purification</em>. Each lunar year, eligible Muslims give
+            2.5% of their qualifying wealth to those in need. Enter what you own and
+            owe below, choose a Nisab standard, and see your obligation in seconds.
+        </p>
+        <a class="hero__cta" href="#calculator">Start calculating ↓</a>
+    </div>
+</section>
+
+@* ----------------------------------------------------------------------- *@
+@* THE FORM                                                                *@
+@* ----------------------------------------------------------------------- *@
+<section id="calculator" class="container section">
+
+    @* The form posts to ZakatController.Calculate. The tag helpers add the
+       anti-forgery token automatically, and method="post" sends the data. *@
+    <form asp-controller="Zakat" asp-action="Calculate" method="post" id="zakatForm" novalidate>
+
+        @* Validation summary shows any server-side errors at the top. *@
+        <div asp-validation-summary="ModelOnly" class="validation-summary" role="alert"></div>
+
+        <div class="layout-grid">
+
+            @* ============ LEFT: all the input cards ============ *@
+            <div class="layout-grid__main">
+
+                @* ---------- Card 1: Cash assets ---------- *@
+                <div class="card-panel reveal">
+                    <div class="card-panel__head">
+                        <span class="card-panel__index">01</span>
+                        <h2 class="card-panel__title">Cash assets</h2>
+                    </div>
+                    <div class="field-grid">
+                        <div class="field">
+                            <label asp-for="CashAtHome" class="field__label"></label>
+                            <div class="input-money">
+                                <span class="input-money__symbol">৳</span>
+                                <input asp-for="CashAtHome" class="form-control" type="number" min="0" step="any" inputmode="decimal" />
+                            </div>
+                            <span asp-validation-for="CashAtHome" class="field__error"></span>
+                        </div>
+                        <div class="field">
+                            <label asp-for="BankBalance" class="field__label"></label>
+                            <div class="input-money">
+                                <span class="input-money__symbol">৳</span>
+                                <input asp-for="BankBalance" class="form-control" type="number" min="0" step="any" inputmode="decimal" />
+                            </div>
+                            <span asp-validation-for="BankBalance" class="field__error"></span>
+                        </div>
+                        <div class="field">
+                            <label asp-for="MobileBankingBalance" class="field__label"></label>
+                            <div class="input-money">
+                                <span class="input-money__symbol">৳</span>
+                                <input asp-for="MobileBankingBalance" class="form-control" type="number" min="0" step="any" inputmode="decimal" />
+                            </div>
+                            <span asp-validation-for="MobileBankingBalance" class="field__error"></span>
+                        </div>
+                        <div class="field">
+                            <label asp-for="DigitalWalletBalance" class="field__label"></label>
+                            <div class="input-money">
+                                <span class="input-money__symbol">৳</span>
+                                <input asp-for="DigitalWalletBalance" class="form-control" type="number" min="0" step="any" inputmode="decimal" />
+                            </div>
+                            <span asp-validation-for="DigitalWalletBalance" class="field__error"></span>
+                        </div>
+                    </div>
+                </div>
+
+                @* ---------- Card 2: Precious metals ---------- *@
+                <div class="card-panel reveal">
+                    <div class="card-panel__head">
+                        <span class="card-panel__index">02</span>
+                        <h2 class="card-panel__title">Precious metals</h2>
+                    </div>
+                    <p class="card-panel__hint">
+                        Enter weight in grams or tola. The price is always per gram.
+                        The selected metal's price is also used to work out the Nisab.
+                    </p>
+
+                    <h3 class="subgroup">Gold</h3>
+                    <div class="field-grid">
+                        <div class="field">
+                            <label asp-for="GoldWeight" class="field__label"></label>
+                            <input asp-for="GoldWeight" class="form-control" type="number" min="0" step="any" inputmode="decimal" />
+                            <span asp-validation-for="GoldWeight" class="field__error"></span>
+                        </div>
+                        <div class="field">
+                            <label asp-for="GoldWeightUnit" class="field__label"></label>
+                            <select asp-for="GoldWeightUnit" asp-items="Html.GetEnumSelectList<WeightUnit>()" class="form-select"></select>
+                            <span asp-validation-for="GoldWeightUnit" class="field__error"></span>
+                        </div>
+                        <div class="field">
+                            <label asp-for="GoldPricePerGram" class="field__label"></label>
+                            <div class="input-money">
+                                <span class="input-money__symbol">৳</span>
+                                <input asp-for="GoldPricePerGram" class="form-control" type="number" min="0" step="any" inputmode="decimal" />
+                            </div>
+                            <span asp-validation-for="GoldPricePerGram" class="field__error"></span>
+                        </div>
+                    </div>
+
+                    <h3 class="subgroup">Silver</h3>
+                    <div class="field-grid">
+                        <div class="field">
+                            <label asp-for="SilverWeight" class="field__label"></label>
+                            <input asp-for="SilverWeight" class="form-control" type="number" min="0" step="any" inputmode="decimal" />
+                            <span asp-validation-for="SilverWeight" class="field__error"></span>
+                        </div>
+                        <div class="field">
+                            <label asp-for="SilverWeightUnit" class="field__label"></label>
+                            <select asp-for="SilverWeightUnit" asp-items="Html.GetEnumSelectList<WeightUnit>()" class="form-select"></select>
+                            <span asp-validation-for="SilverWeightUnit" class="field__error"></span>
+                        </div>
+                        <div class="field">
+                            <label asp-for="SilverPricePerGram" class="field__label"></label>
+                            <div class="input-money">
+                                <span class="input-money__symbol">৳</span>
+                                <input asp-for="SilverPricePerGram" class="form-control" type="number" min="0" step="any" inputmode="decimal" />
+                            </div>
+                            <span asp-validation-for="SilverPricePerGram" class="field__error"></span>
+                        </div>
+                    </div>
+                </div>
+
+                @* ---------- Card 3: Investments ---------- *@
+                <div class="card-panel reveal">
+                    <div class="card-panel__head">
+                        <span class="card-panel__index">03</span>
+                        <h2 class="card-panel__title">Investments</h2>
+                    </div>
+                    <div class="field-grid">
+                        <div class="field">
+                            <label asp-for="SharesValue" class="field__label"></label>
+                            <div class="input-money">
+                                <span class="input-money__symbol">৳</span>
+                                <input asp-for="SharesValue" class="form-control" type="number" min="0" step="any" inputmode="decimal" />
+                            </div>
+                            <span asp-validation-for="SharesValue" class="field__error"></span>
+                        </div>
+                        <div class="field">
+                            <label asp-for="CryptocurrencyValue" class="field__label"></label>
+                            <div class="input-money">
+                                <span class="input-money__symbol">৳</span>
+                                <input asp-for="CryptocurrencyValue" class="form-control" type="number" min="0" step="any" inputmode="decimal" />
+                            </div>
+                            <span asp-validation-for="CryptocurrencyValue" class="field__error"></span>
+                        </div>
+                        <div class="field">
+                            <label asp-for="OtherInvestments" class="field__label"></label>
+                            <div class="input-money">
+                                <span class="input-money__symbol">৳</span>
+                                <input asp-for="OtherInvestments" class="form-control" type="number" min="0" step="any" inputmode="decimal" />
+                            </div>
+                            <span asp-validation-for="OtherInvestments" class="field__error"></span>
+                        </div>
+                    </div>
+                </div>
+
+                @* ---------- Card 4: Business assets ---------- *@
+                <div class="card-panel reveal">
+                    <div class="card-panel__head">
+                        <span class="card-panel__index">04</span>
+                        <h2 class="card-panel__title">Business assets</h2>
+                    </div>
+                    <div class="field-grid">
+                        <div class="field">
+                            <label asp-for="InventoryValue" class="field__label"></label>
+                            <div class="input-money">
+                                <span class="input-money__symbol">৳</span>
+                                <input asp-for="InventoryValue" class="form-control" type="number" min="0" step="any" inputmode="decimal" />
+                            </div>
+                            <span asp-validation-for="InventoryValue" class="field__error"></span>
+                        </div>
+                        <div class="field">
+                            <label asp-for="BusinessCash" class="field__label"></label>
+                            <div class="input-money">
+                                <span class="input-money__symbol">৳</span>
+                                <input asp-for="BusinessCash" class="form-control" type="number" min="0" step="any" inputmode="decimal" />
+                            </div>
+                            <span asp-validation-for="BusinessCash" class="field__error"></span>
+                        </div>
+                        <div class="field">
+                            <label asp-for="Receivables" class="field__label"></label>
+                            <div class="input-money">
+                                <span class="input-money__symbol">৳</span>
+                                <input asp-for="Receivables" class="form-control" type="number" min="0" step="any" inputmode="decimal" />
+                            </div>
+                            <span asp-validation-for="Receivables" class="field__error"></span>
+                        </div>
+                    </div>
+                </div>
+
+                @* ---------- Card 5: Liabilities ---------- *@
+                <div class="card-panel card-panel--liability reveal">
+                    <div class="card-panel__head">
+                        <span class="card-panel__index">05</span>
+                        <h2 class="card-panel__title">Liabilities</h2>
+                    </div>
+                    <p class="card-panel__hint">Debts and bills you owe right now. These are subtracted from your assets.</p>
+                    <div class="field-grid">
+                        <div class="field">
+                            <label asp-for="ShortTermLoans" class="field__label"></label>
+                            <div class="input-money">
+                                <span class="input-money__symbol">৳</span>
+                                <input asp-for="ShortTermLoans" class="form-control" type="number" min="0" step="any" inputmode="decimal" />
+                            </div>
+                            <span asp-validation-for="ShortTermLoans" class="field__error"></span>
+                        </div>
+                        <div class="field">
+                            <label asp-for="CreditCardDebt" class="field__label"></label>
+                            <div class="input-money">
+                                <span class="input-money__symbol">৳</span>
+                                <input asp-for="CreditCardDebt" class="form-control" type="number" min="0" step="any" inputmode="decimal" />
+                            </div>
+                            <span asp-validation-for="CreditCardDebt" class="field__error"></span>
+                        </div>
+                        <div class="field">
+                            <label asp-for="PendingBills" class="field__label"></label>
+                            <div class="input-money">
+                                <span class="input-money__symbol">৳</span>
+                                <input asp-for="PendingBills" class="form-control" type="number" min="0" step="any" inputmode="decimal" />
+                            </div>
+                            <span asp-validation-for="PendingBills" class="field__error"></span>
+                        </div>
+                        <div class="field">
+                            <label asp-for="OtherLiabilities" class="field__label"></label>
+                            <div class="input-money">
+                                <span class="input-money__symbol">৳</span>
+                                <input asp-for="OtherLiabilities" class="form-control" type="number" min="0" step="any" inputmode="decimal" />
+                            </div>
+                            <span asp-validation-for="OtherLiabilities" class="field__error"></span>
+                        </div>
+                    </div>
+                </div>
+
+                @* ---------- Card 6: Nisab standard ---------- *@
+                <div class="card-panel reveal">
+                    <div class="card-panel__head">
+                        <span class="card-panel__index">06</span>
+                        <h2 class="card-panel__title">Nisab standard</h2>
+                    </div>
+                    <p class="card-panel__hint">
+                        Nisab is the minimum wealth that makes Zakat due. Silver gives a
+                        lower threshold, so it makes more people liable — many scholars
+                        recommend it.
+                    </p>
+                    <div class="choice-grid">
+                        <label class="choice">
+                            <input class="choice__input" type="radio" asp-for="SelectedNisabStandard" value="Gold" />
+                            <span class="choice__card">
+                                <span class="choice__title">Gold standard</span>
+                                <span class="choice__meta">87.48 g · 7.5 tola</span>
+                            </span>
+                        </label>
+                        <label class="choice">
+                            <input class="choice__input" type="radio" asp-for="SelectedNisabStandard" value="Silver" />
+                            <span class="choice__card">
+                                <span class="choice__title">Silver standard</span>
+                                <span class="choice__meta">612.36 g · 52.5 tola</span>
+                            </span>
+                        </label>
+                    </div>
+                    <span asp-validation-for="SelectedNisabStandard" class="field__error"></span>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary">Calculate Zakat</button>
+                    <button type="reset" class="btn-ghost" id="resetBtn">Clear form</button>
+                </div>
+            </div>
+
+            @* ============ RIGHT: live preview (updated by JavaScript) ============ *@
+            <aside class="layout-grid__side">
+                <div class="preview" id="livePreview" aria-live="polite">
+                    <p class="preview__eyebrow">Live preview</p>
+                    <h2 class="preview__title">Running totals</h2>
+
+                    <dl class="preview__list">
+                        <div class="preview__row">
+                            <dt>Total assets</dt>
+                            <dd id="pvAssets">৳ 0.00</dd>
+                        </div>
+                        <div class="preview__row">
+                            <dt>Total liabilities</dt>
+                            <dd id="pvLiabilities">৳ 0.00</dd>
+                        </div>
+                        <div class="preview__row preview__row--net">
+                            <dt>Net wealth</dt>
+                            <dd id="pvNet">৳ 0.00</dd>
+                        </div>
+                        <div class="preview__row">
+                            <dt>Nisab value</dt>
+                            <dd id="pvNisab">৳ 0.00</dd>
+                        </div>
+                    </dl>
+
+                    <div class="preview__status" id="pvStatus">
+                        Fill in the form to see whether Zakat is due.
+                    </div>
+
+                    <p class="preview__hint">
+                        This is an instant estimate. Press <strong>Calculate Zakat</strong>
+                        for the official result.
+                    </p>
+                </div>
+            </aside>
+        </div>
+    </form>
+</section>
+
+@* Page-specific scripts: load the jQuery validation libraries here. *@
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

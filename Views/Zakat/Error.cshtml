@@ -1,0 +1,20 @@
+@model ErrorViewModel
+@{
+    ViewData["Title"] = "Something went wrong";
+}
+
+<section class="container section">
+    <div class="card-panel">
+        <h1 class="card-panel__title">Something went wrong</h1>
+        <p class="card-panel__hint">
+            We hit an unexpected error processing your request. Please go back and try again.
+        </p>
+        @if (Model.ShowRequestId)
+        {
+            <p class="field__error">Request ID: <code>@Model.RequestId</code></p>
+        }
+        <div class="form-actions">
+            <a class="btn-primary" asp-controller="Zakat" asp-action="Index">Back to calculator</a>
+        </div>
+    </div>
+</section>

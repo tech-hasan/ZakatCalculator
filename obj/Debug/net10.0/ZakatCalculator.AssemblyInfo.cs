@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ZakatCalculator")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+18b5938515c33a45253f36761cb9d9ae8c477792")]
 [assembly: System.Reflection.AssemblyProductAttribute("ZakatCalculator")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ZakatCalculator")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
